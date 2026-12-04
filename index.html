@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校园安全知识测验</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#f1f5f9;color:#1e293b;font-family:Arial,"Microsoft YaHei",sans-serif}
+main{max-width:720px;margin:30px auto;background:white;padding:28px;border-radius:20px;box-shadow:0 8px 30px #00000012}
+header{text-align:center;padding:20px 0}
+header .symbol{font-size:55px}
+h1{font-size:29px;color:#1d4ed8;margin:10px 0}
+.subtitle{color:#64748b;line-height:1.7}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:25px}
+.card{border:2px solid #e2e8f0;border-radius:16px;padding:20px;text-align:center;background:#fff;cursor:pointer}
+.card:hover{border-color:#3b82f6;background:#eff6ff}
+.card .emoji{font-size:48px}
+.card h2{font-size:19px}
+.card p{color:#64748b;font-size:14px;line-height:1.5}
+.start{background:#2563eb;color:white;border:0;border-radius:10px;padding:12px 20px;font-size:16px;cursor:pointer}
+.bar{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:18px 0}
+#progress{height:100%;width:0;background:#2563eb;transition:.3s}
+.question{font-size:21px;font-weight:bold;line-height:1.6;margin:25px 0}
+.option{display:block;width:100%;padding:14px;margin:10px 0;border:2px solid #e2e8f0;border-radius:11px;background:white;text-align:left;font-size:16px;cursor:pointer}
+.option:disabled{cursor:default;color:#1e293b}
+.correct{background:#dcfce7;border-color:#16a34a}
+.wrong{background:#fee2e2;border-color:#dc2626}
+#feedback{line-height:1.8;margin-top:18px;padding:12px;border-radius:10px}
+.next{background:#2563eb;color:white;border:0;border-radius:10px;padding:13px 24px;font-size:16px;cursor:pointer;margin-top:15px}
+.back{background:#64748b;color:white;border:0;border-radius:10px;padding:12px 20px;font-size:15px;cursor:pointer;margin-top:12px}
+.center{text-align:center}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:25px}
+@media(max-width:520px){.menu{grid-template-columns:1fr}main{padding:20px;margin:10px auto}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<main id="app">
+<header>
+<div class="symbol">🏫</div>
+<h1>校园安全知识测验</h1>
+<p class="subtitle">学习安全知识，增强防范意识<br>让我们一起建设安全校园！</p>
+</header>
+<div class="menu">
+<div class="card" onclick="startQuiz('fire')">
+<div class="emoji">🔥</div>
+<h2>消防安全知识</h2>
+<p>学习火灾预防与安全疏散知识</p>
+<button class="start">进入测验 →</button>
+</div>
+<div class="card" onclick="startQuiz('quake')">
+<div class="emoji">🌏</div>
+<h2>地震避险知识</h2>
+<p>学习地震避险与自我保护知识</p>
+<button class="start">进入测验 →</button>
+</div>
+</div>
+<footer>校园安全教育 · 从知识开始</footer>
+</main>
+
+<script>
+const quizzes={
+fire:{
+title:"🔥 消防安全知识测验",
+questions:[
+["在学校发现火情，首先应该怎么办？",["立即告诉老师并报警","自己去查看","躲起来不告诉别人","继续上课"],0,"发现火情要及时报告老师，并按照学校安排报警和疏散。"],
+["火灾发生时，应该听从谁的指挥？",["同学的猜测","老师和现场工作人员","网络上的陌生人","自己随意行动"],1,"听从老师和现场工作人员的指挥，有序疏散。"],
+["经过有烟雾的区域时，应该怎么做？",["站着快速跑","尽量降低身体并保护口鼻","停下来拍照","往烟雾最浓的地方走"],1,"如果疏散路线有烟，应尽量降低身体并保护口鼻，沿安全路线撤离。"],
+["火灾时应该使用哪种方式下楼？",["电梯","自动扶梯","安全楼梯","任何工具都可以"],2,"火灾时不能使用电梯，应按疏散指示走安全楼梯。"],
+["疏散时可以回教室拿书包吗？",["可以，东西很重要","不可以，应尽快撤离","只拿贵重物品","等火势变大再走"],1,"生命安全最重要，不要为了拿物品耽误撤离。"],
+["发现较大的火灾，学生应该怎么做？",["自己尝试扑灭","靠近观察","立即报告并撤离","打开门窗通风"],2,"学生不要擅自扑救较大的火灾，应及时报告并安全撤离。"],
+["到达集合地点后，应该做什么？",["随意离开","和老师集合并清点人数","返回教学楼","到处寻找物品"],1,"到指定地点集合，配合老师清点人数。"],
+["疏散过程中，正确的行为是什么？",["推挤他人","有序前进，不推不挤","故意逆行","停在楼梯聊天"],1,"保持秩序，不推挤、不逆行，避免发生拥堵。"],
+["什么时候可以返回教学楼？",["自己觉得安全时","听到同学说没事时","得到相关人员确认安全后","火势看起来变小时"],2,"必须等待相关人员确认安全后，才能返回。"],
+["发现消防通道被物品堵住，应该怎么办？",["不管它","报告老师或工作人员","继续堆放物品","把它当作储物区"],1,"消防通道必须保持畅通，发现堵塞要及时报告。"]
+]},
+quake:{
+title:"🌏 地震避险知识测验",
+questions:[
+["在教室里突然发生地震，首先应该怎么做？",["马上冲出教室","就地躲避，寻找坚固桌子掩护","站在窗边观察","乘坐电梯"],1,"地震发生时应迅速采取伏地、掩护、抓牢的保护姿势。"],
+["躲避地震时，应该远离哪里？",["坚固的桌子","教室中央","窗户和可能倒落的家具","安全的掩护处"],2,"远离窗户、玻璃和可能倒落的家具，避免被掉落物品伤到。"],
+["地震摇晃时，可以马上跑到室外吗？",["可以，越快越好","不应该，应先就地保护自己","应该跳窗出去","应该挤向楼梯"],1,"摇晃期间不要慌忙冲出建筑物，应先做好就地避险。"],
+["地震停止后，应该听从谁的安排？",["老师和工作人员","网络陌生人","随便一位同学","不需要听任何人"],0,"地震停止后，应听从老师和工作人员的指挥，有序行动。"],
+["在走廊遇到地震，应该怎样保护自己？",["靠近玻璃窗","保护头部和颈部，寻找安全掩护","站在高柜旁","乘坐电梯"],1,"在走廊应保护头部和颈部，并远离窗户及可能倒落的物品。"],
+["在室外遇到地震，应该远离哪里？",["空旷区域","建筑物、树木和电线","安全的空地","指定集合地点"],1,"在室外应移动到安全空旷区域，远离建筑物、树木和电线。"],
+["地震后通过楼梯疏散时，应该怎么做？",["争先恐后地跑","保持秩序，注意保护头部","乘坐电梯","停下来等待同学"],1,"疏散时要保持秩序，注意脚下并保护头部。"],
+["地震时可以乘坐电梯吗？",["可以","不可以","只要速度快就可以","可以和同学一起"],1,"地震时不要使用电梯，应按照安全指示行动。"],
+["到达指定集合地点后，应该做什么？",["独自离开","配合老师清点人数","返回教室拿东西","到处走动"],1,"到指定地点集合，并配合老师清点人数。"],
+["发生余震时，应该怎么做？",["继续正常活动","再次采取保护措施","靠近窗户","马上返回教室"],1,"余震发生时仍有危险，应再次做好避险保护，并听从老师指挥。"]
+]}
+};
+
+let mode="",current=0,score=0,answered=false;
+
+function home(){
+document.getElementById("app").innerHTML=`
+<header>
+<div class="symbol">🏫</div>
+<h1>校园安全知识测验</h1>
+<p class="subtitle">学习安全知识，增强防范意识<br>让我们一起建设安全校园！</p>
+</header>
+<div class="menu">
+<div class="card" onclick="startQuiz('fire')">
+<div class="emoji">🔥</div><h2>消防安全知识</h2>
+<p>学习火灾预防与安全疏散知识</p>
+<button class="start">进入测验 →</button>
+</div>
+<div class="card" onclick="startQuiz('quake')">
+<div class="emoji">🌏</div><h2>地震避险知识</h2>
+<p>学习地震避险与自我保护知识</p>
+<button class="start">进入测验 →</button>
+</div>
+</div>
+<footer>校园安全教育 · 从知识开始</footer>`;
+}
+
+function startQuiz(type){
+mode=type;current=0;score=0;render();
+}
+
+function render(){
+answered=false;
+const data=quizzes[mode],q=data.questions[current];
+document.getElementById("app").innerHTML=`
+<h2>${data.title}</h2>
+<button class="back" onclick="home()">← 返回首页</button>
+<div class="bar"><div id="progress" style="width:${current/10*100}%"></div></div>
+<p>第 ${current+1} / 10 题</p>
+<div class="question">${q[0]}</div>
+<div id="options"></div>
+<div id="feedback"></div>
+<div class="center"><button class="next" id="next" hidden onclick="nextQuestion()">下一题</button></div>`;
+const area=document.getElementById("options");
+q[1].forEach((choice,i)=>{
+const b=document.createElement("button");
+b.className="option";
+b.textContent="ABCD"[i]+"．"+choice;
+b.onclick=()=>answer(i);
+area.appendChild(b);
+});
+}
+
+function answer(i){
+if(answered)return;
+answered=true;
+const q=quizzes[mode].questions[current];
+if(i===q[2])score+=10;
+document.querySelectorAll(".option").forEach((b,j)=>{
+b.disabled=true;
+if(j===q[2])b.classList.add("correct");
+else if(j===i)b.classList.add("wrong");
+});
+document.getElementById("feedback").innerHTML=
+(i===q[2]?"<strong>回答正确！</strong>":"<strong>回答错误。</strong>")+
+"<br>正确答案："+ "ABCD"[q[2]]+"．"+q[1][q[2]]+
+"<br>知识解析："+q[3];
+document.getElementById("next").hidden=false;
+document.getElementById("next").textContent=current===9?"查看成绩":"下一题";
+}
+
+function nextQuestion(){
+current++;
+if(current<10){render();return;}
+document.getElementById("app").innerHTML=`
+<div class="center">
+<div style="font-size:55px">🎉</div>
+<h1>测验完成！</h1>
+<h2>你的成绩：${score} / 100 分</h2>
+<p class="subtitle">${score===100?"太棒了！全部答对！":score>=70?"做得不错！继续学习安全知识！":"继续加油，多学习安全知识！"}</p>
+<button class="next" onclick="startQuiz(mode)">重新测验</button>
+<br><button class="back" onclick="home()">返回首页</button>
+</div>`;
+}
+</script>
+</body>
+</html>
